@@ -1,0 +1,85 @@
+/* Базовые стили и сброс */
+* { box-sizing: border-box; }
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0; padding: 20px; background: #f9f9f9; color: #333;
+}
+.container { max-width: 800px; margin: 0 auto; }
+
+/* Навигация (Шапка) */
+.nav {
+    background: #222; padding: 10px 20px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 15px; border-radius: 6px;
+}
+.nav a { color: #eee; text-decoration: none; padding: 5px; transition: 0.2s; }
+.nav a:hover { color: #4CAF50; }
+.username { color: #ffeb3b; margin-left: auto; }
+.logout-form { display: inline; margin: 0; }
+
+/* Карточки и Профиль */
+.card, .profile-info {
+    background: white; padding: 25px; margin: 20px 0;
+    border: 1px solid #eaeaea; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.profile-info { background: #fcfcfc; padding: 15px; }
+
+/* Формы и поля ввода */
+form p { margin-bottom: 15px; }
+form label { display: block; margin-bottom: 6px; font-weight: 500; }
+input[type="text"], input[type="password"], input[type="tel"], textarea {
+    width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none;
+}
+input:focus { border-color: #4CAF50; }
+
+/* Кнопки и Ссылки */
+.btn {
+    background: #4CAF50; color: white; padding: 10px 20px;
+    border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: 0.2s;
+}
+.btn:hover { background: #45a049; }
+.logout-btn { background: #e74c3c; padding: 5px 10px; }
+.logout-btn:hover { background: #c0392b; }
+a { color: #0066cc; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Уведомления */
+.message { padding: 12px; margin: 10px 0; border-radius: 6px; font-weight: 500; }
+.success { background: #e8f5e9; color: #2e7d32; }
+.error { background: #ffebee; color: #c62828; }
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .nav { flex-direction: column; align-items: stretch; text-align: center; }
+    .username { margin: 5px auto; }
+}
+/* Добавьте в конец файла */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4CAF50;
+}
+
+.error {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 5px;
+}

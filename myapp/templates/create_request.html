@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Создать заявку{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Создание новой заявки</h2>
+    <p style="color: #666; margin-bottom: 20px;">Заполните форму ниже</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="submit" class="btn">Отправить заявку</button>
+            <a href="{% url 'profile' %}" class="btn" style="background: #999;">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

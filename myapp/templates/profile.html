@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Мой профиль</h2>
+    <div class="profile-info">
+        <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email|default:"Не указан" }}</p>
+        {% if user.userprofile %}
+            <p><strong>ФИО:</strong> {{ user.userprofile.fio }}</p>
+            <p><strong>Телефон:</strong> {{ user.userprofile.phone }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Мои заявки</h2>
+        <a href="{% url 'create_request' %}" class="btn">+ Создать заявку</a>
+    </div>
+
+    {% if user_requests %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #f5f5f5; border-bottom: 2px solid #ddd;">
+                        <th style="padding: 10px; text-align: left;">Название</th>
+                        <th style="padding: 10px; text-align: left;">Описание</th>
+                        <th style="padding: 10px; text-align: left;">Статус</th>
+                        <th style="padding: 10px; text-align: left;">Дата</th>
+                        {% if user.is_staff %}
+                            <th style="padding: 10px; text-align: left;">Действия</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in user_requests %}
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 10px;">{{ req.title }}</td>
+                            <td style="padding: 10px;">{{ req.description|truncatewords:10 }}</td>
+                            <td style="padding: 10px;">
+                                <span style="display: inline-block; padding: 3px 8px; border-radius: 4px;
+                                    {% if req.status == 'new' %}background: #e3f2fd; color: #1976d2;
+                                    {% elif req.status == 'under_review' %}background: #fff3e0; color: #f57c00;
+                                    {% elif req.status == 'approved' %}background: #e8f5e9; color: #388e3c;
+                                    {% elif req.status == 'rejected' %}background: #ffebee; color: #d32f2f;
+                                    {% endif %}">
+                                    {{ req.get_status_display }}
+                                </span>
+                            </td>
+                            <td style="padding: 10px;">{{ req.created_at|date:"d.m.Y H:i" }}</td>
+                            {% if user.is_staff %}
+                                <td style="padding: 10px;">
+                                    <form method="post" action="{% url 'update_request_status' req.id %}" style="margin: 0;">
+                                        {% csrf_token %}
+                                        <select name="status" onchange="this.form.submit()" style="padding: 5px;">
+                                            <option value="new" {% if req.status == 'new' %}selected{% endif %}>Новая</option>
+                                            <option value="under_review" {% if req.status == 'under_review' %}selected{% endif %}>На рассмотрении</option>
+                                            <option value="approved" {% if req.status == 'approved' %}selected{% endif %}>Одобрена</option>
+                                            <option value="rejected" {% if req.status == 'rejected' %}selected{% endif %}>Отклонена</option>
+                                        </select>
+                                    </form>
+                                </td>
+                            {% endif %}
+                        </table>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 40px; background: #f9f9f9; border-radius: 8px;">
+            <p style="margin-bottom: 15px;">У вас пока нет созданных заявок</p>
+            <a href="{% url 'create_request' %}" class="btn">Создать первую заявку</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
